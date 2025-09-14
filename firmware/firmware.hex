@@ -1,0 +1,68 @@
+// Basic firmware.hex for SERV-ECC SoC
+// Simple test program to verify system functionality
+
+// Initialize and test basic operations
+00000013  // 0x00: nop (addi x0, x0, 0)
+00100093  // 0x04: addi x1, x0, 1        // x1 = 1 (counter)
+00200113  // 0x08: addi x2, x0, 2        // x2 = 2 
+10000197  // 0x0C: auipc x3, 0x100000    // x3 = UART base address
+20000217  // 0x10: auipc x4, 0x200000    // x4 = ECC base address
+
+// Test UART - send 'H' (0x48)
+04800313  // 0x14: addi x6, x0, 0x48     // x6 = 'H'
+0061A023  // 0x18: sw x6, 0(x3)          // Write 'H' to UART TX
+
+// Wait for UART TX ready
+0041A683  // 0x1C: lw x13, 4(x3)         // Load UART status
+0016F693  // 0x20: andi x13, x13, 1      // Check TX ready bit
+FE068EE3  // 0x24: beqz x13, -4          // Loop if not ready
+
+// Test ECC - load simple input data
+12345537  // 0x28: lui x10, 0x12345      // Load test data high
+67850513  // 0x2C: addi x10, x10, 0x678  // x10 = 0x12345678
+00A22023  // 0x30: sw x10, 0(x4)         // Store to ECC din[31:0]
+00022123  // 0x34: sw x0, 4(x4)          // Clear din[63:32]
+00022223  // 0x38: sw x0, 8(x4)          // Clear din[95:64] 
+00022323  // 0x3C: sw x0, 12(x4)         // Clear din[127:96]
+00022423  // 0x40: sw x0, 16(x4)         // Clear din[159:128]
+00022523  // 0x44: sw x0, 20(x4)         // Clear din[162:160]
+
+// Start ECC computation
+00200593  // 0x48: addi x11, x0, 2        // x11 = 2 (start bit)
+00B22C23  // 0x4C: sw x11, 24(x4)        // Write to control register
+
+// Wait for ECC completion
+01C22683  // 0x50: lw x13, 28(x4)        // Load ECC status
+0016F693  // 0x54: andi x13, x13, 1      // Check done bit  
+FE068EE3  // 0x58: beqz x13, -4          // Loop if not done
+
+// Read ECC result (first word of dx)
+02022583  // 0x5C: lw x11, 32(x4)        // Load dx[31:0]
+
+// Send result over UART (send each byte)
+0FF5F613  // 0x60: andi x12, x11, 0xFF   // Get byte 0
+00C1A023  // 0x64: sw x12, 0(x3)          // Send via UART
+0085D593  // 0x68: srli x11, x11, 8      // Shift right 8 bits
+
+// Wait and repeat for next 3 bytes
+0041A683  // 0x6C: lw x13, 4(x3)         // UART status
+0016F693  // 0x70: andi x13, x13, 1      // Check ready
+FE068EE3  // 0x74: beqz x13, -4          // Wait if busy
+
+0FF5F613  // 0x78: andi x12, x11, 0xFF   // Get byte 1  
+00C1A023  // 0x7C: sw x12, 0(x3)          // Send via UART
+0085D593  // 0x80: srli x11, x11, 8      // Shift right
+
+// Increment counter and blink LED
+00108093  // 0x84: addi x1, x1, 1        // counter++
+00000013  // 0x88: nop                   // delay
+00000013  // 0x8C: nop                   // delay
+
+// Jump back to UART test (infinite loop)
+F8DFF06F  // 0x90: jal x0, -116          // Jump back to 0x14
+
+// Fill remaining with NOPs
+00000013  // 0x94: nop
+00000013  // 0x98: nop  
+00000013  // 0x9C: nop
+00000013  // 0xA0: nop

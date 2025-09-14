@@ -1,0 +1,21 @@
+# Quartus Prime files to ignore
+*.rpt
+*.smsg
+*.summary
+*.bak
+*.qws
+*.sof
+*.pof
+*.done
+*.jdi
+*.pin
+*.sld
+*.qar
+*.qarlog
+*.qdf
+*.sdc
+db/
+incremental_db/
+output_files/
+simulation/
+timing/

@@ -1,0 +1,4 @@
+QUARTUS_VERSION = "18.1"
+DATE = "15:30:00  January 01, 2024"
+
+PROJECT_REVISION = "servo_ecc_soc"

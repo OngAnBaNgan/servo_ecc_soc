@@ -1,0 +1,211 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2018  Intel Corporation. All rights reserved.
+# Your use of Intel Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Intel Program License 
+# Subscription Agreement, the Intel Quartus Prime License Agreement,
+# the Intel FPGA IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Intel and sold by Intel or its authorized distributors.  Please
+# refer to the applicable agreement for further details.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+# Date created = 15:30:00  January 01, 2024
+#
+# -------------------------------------------------------------------------- #
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY servant_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 18.1.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "15:30:00  JANUARY 01, 2024"
+set_global_assignment -name LAST_QUARTUS_VERSION "18.1.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name NOMINAL_CORE_SUPPLY_VOLTAGE 1.2V
+
+# -------------------------------------------------------------------------- #
+# Analysis & Synthesis Settings
+# -------------------------------------------------------------------------- #
+set_global_assignment -name OPTIMIZATION_MODE "AGGRESSIVE PERFORMANCE"
+set_global_assignment -name SYNTH_TIMING_DRIVEN_SYNTHESIS ON
+set_global_assignment -name USE_GENERATED_PHYSICAL_CONSTRAINTS OFF
+set_global_assignment -name CYCLONEII_OPTIMIZATION_TECHNIQUE SPEED
+set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF
+set_global_assignment -name REMOVE_REDUNDANT_LOGIC_CELLS ON
+set_global_assignment -name REMOVE_DUPLICATE_REGISTERS ON
+set_global_assignment -name ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP ON
+
+# -------------------------------------------------------------------------- #
+# Fitter Settings
+# -------------------------------------------------------------------------- #
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+set_global_assignment -name OPTIMIZE_HOLD_TIMING "ALL PATHS"
+set_global_assignment -name OPTIMIZE_MULTI_CORNER_TIMING ON
+set_global_assignment -name FMAX_REQUIREMENT "50 MHz"
+set_global_assignment -name PHYSICAL_SYNTHESIS_COMBO_LOGIC ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_RETIMING ON
+
+# -------------------------------------------------------------------------- #
+# Power Estimation Settings
+# -------------------------------------------------------------------------- #
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+
+# -------------------------------------------------------------------------- #
+# Advanced Settings
+# -------------------------------------------------------------------------- #
+set_global_assignment -name ROUTER_LCELL_INSERTION_AND_LOGIC_DUPLICATION ON
+set_global_assignment -name ROUTER_TIMING_OPTIMIZATION_LEVEL MAXIMUM
+set_global_assignment -name PLACEMENT_EFFORT_MULTIPLIER 4.0
+set_global_assignment -name ROUTER_EFFORT_MULTIPLIER 4.0
+
+# -------------------------------------------------------------------------- #
+# RTL Source Files
+# -------------------------------------------------------------------------- #
+
+# Top Level Files
+set_global_assignment -name VERILOG_FILE ../rtl/top/servant_top.v
+set_global_assignment -name VERILOG_FILE ../rtl/top/address_decoder.v
+set_global_assignment -name VERILOG_FILE ../rtl/top/ecc_wb_wrapper.v
+
+# Memory Files  
+set_global_assignment -name VERILOG_FILE ../rtl/memory/instruction_memory.v
+
+# UART Files
+set_global_assignment -name VERILOG_FILE ../rtl/uart/simple_uart.v
+
+# SERV CPU Files
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_rf_top.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_synth_wrapper.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_top.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_aligner.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_alu.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_bufreg.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_bufreg2.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_compdec.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_csr.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_ctrl.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_debug.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_decode.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_immdec.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_mem_if.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_rf_if.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_rf_ram.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_rf_ram_if.v
+set_global_assignment -name VERILOG_FILE ../rtl/servo/serv_state.v
+
+# ECC Files
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/ecc_top.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/ecc.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/main.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/core1.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/core2.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/core3.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/pc.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/rom1.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/rom2.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/rom3.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/ALU.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/accumulator.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/adder.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/multiplier_41x163.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/mul_top.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/reduction245.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/square.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/squareadder_top.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/squaresquare.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/squaresquare_top.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/level0.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/level1.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/level2.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/level3.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/level3_special.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/level4.v
+set_global_assignment -name VERILOG_FILE ../rtl/ecc/level5.v
+
+# Firmware Memory Initialization
+set_global_assignment -name HEX_FILE ../firmware/firmware.hex
+
+# SDC Timing Constraints  
+set_global_assignment -name SDC_FILE servo_ecc_soc.sdc
+
+# -------------------------------------------------------------------------- #
+# Pin & Location Assignments for EP4CE6E22C8
+# -------------------------------------------------------------------------- #
+
+# Clock Input - 32MHz
+set_location_assignment PIN_23 -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+
+# Reset Input (Active Low)
+set_location_assignment PIN_25 -to rst_n  
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rst_n
+
+# UART Interface
+set_location_assignment PIN_114 -to uart_rx
+set_location_assignment PIN_115 -to uart_tx
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_rx
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_tx
+
+# Debug LEDs (based on actual board schematic)
+set_location_assignment PIN_98 -to led[0]  # LED1 on schematic
+set_location_assignment PIN_87 -to led[1]  # LED2 on schematic  
+set_location_assignment PIN_86 -to led[2]  # Extension pin
+set_location_assignment PIN_84 -to led[3]  # Extension pin
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to led[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to led[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to led[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to led[3]
+
+# GPIO Output (8-bit)
+set_location_assignment PIN_133 -to gpio_out[0]
+set_location_assignment PIN_135 -to gpio_out[1]
+set_location_assignment PIN_136 -to gpio_out[2]
+set_location_assignment PIN_137 -to gpio_out[3]
+set_location_assignment PIN_141 -to gpio_out[4]
+set_location_assignment PIN_142 -to gpio_out[5]
+set_location_assignment PIN_143 -to gpio_out[6]
+set_location_assignment PIN_144 -to gpio_out[7]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to gpio_out[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to gpio_out[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to gpio_out[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to gpio_out[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to gpio_out[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to gpio_out[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to gpio_out[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to gpio_out[7]
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to gpio_out[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to gpio_out[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to gpio_out[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to gpio_out[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to gpio_out[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to gpio_out[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to gpio_out[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to gpio_out[7]
+
+# -------------------------------------------------------------------------- #
+# Classic Timing Analyzer Settings
+# -------------------------------------------------------------------------- #
+set_global_assignment -name USE_TIMEQUEST_TIMING_ANALYZER ON
+set_global_assignment -name TIMEQUEST_MULTICORNER_ANALYSIS ON
+set_global_assignment -name TIMEQUEST_DO_CCPP_REMOVAL ON
+
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
